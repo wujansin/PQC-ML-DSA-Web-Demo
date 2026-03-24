@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PQC ML-DSA Demo</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>PQC ML-DSA Demo</h1>
+
+      <section class="controls">
+        <label for="securityLevel">密碼長度</label>
+        <select id="securityLevel">
+          <option value="ML-DSA44" selected>ML-DSA-44</option>
+          <option value="ML-DSA65">ML-DSA-65</option>
+          <option value="ML-DSA87">ML-DSA-87</option>
+        </select>
+
+        <label for="displayFormat">顯示格式</label>
+        <select id="displayFormat">
+          <option value="hex" selected>Hex格式</option>
+          <option value="0x">0xAB 格式</option>
+        </select>
+
+        <button id="generateBtn" type="button">Generate Key</button>
+      </section>
+
+      <p id="keyLengthInfo" class="key-length-info" aria-live="polite"></p>
+
+      <section class="output">
+        <label for="publicKey">Public Key</label>
+        <div class="output-actions">
+          <button id="copyPublicBtn" type="button" class="secondary-btn">Copy Public Key</button>
+          <span id="publicCopyStatus" class="copy-status" aria-live="polite"></span>
+        </div>
+        <textarea id="publicKey"></textarea>
+      </section>
+
+      <section class="output">
+        <label for="privateKey">Private Key</label>
+        <div class="output-actions">
+          <button id="copyPrivateBtn" type="button" class="secondary-btn">Copy Private Key</button>
+          <span id="privateCopyStatus" class="copy-status" aria-live="polite"></span>
+        </div>
+        <textarea id="privateKey"></textarea>
+      </section>
+
+      <section class="sign-section">
+        <label for="messageInput">Message</label>
+        <input id="messageInput" type="text" placeholder="請輸入 Message" />
+
+        <label for="cyberTextInput">CyberText</label>
+        <input id="cyberTextInput" type="text" placeholder="請輸入 CyberText（可留空）" />
+
+        <button id="signBtn" type="button">Sign</button>
+        <span id="signStatus" class="copy-status" aria-live="polite"></span>
+      </section>
+
+      <section class="output">
+        <label for="signatureOutput">Signature</label>
+        <div class="output-actions">
+          <button id="copySignatureBtn" type="button" class="secondary-btn">Copy Signature</button>
+          <span id="signatureCopyStatus" class="copy-status" aria-live="polite"></span>
+        </div>
+        <textarea id="signatureOutput"></textarea>
+      </section>
+
+      <section class="verify-section">
+        <button id="verifyBtn" type="button">Verify</button>
+        <div id="verifyResult" class="verify-result" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
